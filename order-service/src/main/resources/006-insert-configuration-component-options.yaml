@@ -1,0 +1,104 @@
+databaseChangeLog:
+  - changeSet:
+      id: 006-insert-configuration-component-options
+      author: polina
+      changes:
+        - insert:
+            tableName: configuration_component_options
+            columns:
+              - column:
+                  name: id
+                  value: "55555555-5555-5555-5555-555555555555"
+              - column:
+                  name: component_type
+                  value: WHEELS
+              - column:
+                  name: name
+                  value: "19 M-Sport"
+              - column:
+                  name: price_delta
+                  valueNumeric: 95000
+              - column:
+                  name: created_at
+                  value: "2026-04-15 00:00:00+00"
+              - column:
+                  name: updated_at
+                  value: "2026-04-15 00:00:00+00"
+              - column:
+                  name: removed
+                  valueBoolean: false
+
+        - insert:
+            tableName: configuration_component_options
+            columns:
+              - column:
+                  name: id
+                  value: "66666666-6666-6666-6666-666666666666"
+              - column:
+                  name: component_type
+                  value: TRANSMISSION
+              - column:
+                  name: name
+                  value: "Automatic 8AT"
+              - column:
+                  name: price_delta
+                  valueNumeric: 0
+              - column:
+                  name: created_at
+                  value: "2026-04-15 00:00:00+00"
+              - column:
+                  name: updated_at
+                  value: "2026-04-15 00:00:00+00"
+              - column:
+                  name: removed
+                  valueBoolean: false
+
+        - insert:
+            tableName: configuration_component_options
+            columns:
+              - column:
+                  name: id
+                  value: "77777777-7777-7777-7777-777777777777"
+              - column:
+                  name: component_type
+                  value: STEERING
+              - column:
+                  name: name
+                  value: "M-Sport Heated"
+              - column:
+                  name: price_delta
+                  valueNumeric: 25000
+              - column:
+                  name: created_at
+                  value: "2026-04-15 00:00:00+00"
+              - column:
+                  name: updated_at
+                  value: "2026-04-15 00:00:00+00"
+              - column:
+                  name: removed
+                  valueBoolean: false
+
+        - insert:
+            tableName: configuration_component_options
+            columns:
+              - column:
+                  name: id
+                  value: "88888888-8888-8888-8888-888888888888"
+              - column:
+                  name: component_type
+                  value: INTERIOR
+              - column:
+                  name: name
+                  value: "Dakota Leather"
+              - column:
+                  name: price_delta
+                  valueNumeric: 110000
+              - column:
+                  name: created_at
+                  value: "2026-04-15 00:00:00+00"
+              - column:
+                  name: updated_at
+                  value: "2026-04-15 00:00:00+00"
+              - column:
+                  name: removed
+                  valueBoolean: false

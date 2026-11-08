@@ -1,0 +1,84 @@
+databaseChangeLog:
+  - changeSet:
+      id: 010-insert-base-configuration-options
+      author: polina
+      changes:
+        - insert:
+            tableName: base_configuration_options
+            columns:
+              - column:
+                  name: base_configuration_id
+                  value: "99999999-9999-9999-9999-999999999999"
+              - column:
+                  name: option_id
+                  value: "55555555-5555-5555-5555-555555555555"
+
+        - insert:
+            tableName: base_configuration_options
+            columns:
+              - column:
+                  name: base_configuration_id
+                  value: "99999999-9999-9999-9999-999999999999"
+              - column:
+                  name: option_id
+                  value: "66666666-6666-6666-6666-666666666666"
+
+        - insert:
+            tableName: base_configuration_options
+            columns:
+              - column:
+                  name: base_configuration_id
+                  value: "99999999-9999-9999-9999-999999999999"
+              - column:
+                  name: option_id
+                  value: "77777777-7777-7777-7777-777777777777"
+
+        - insert:
+            tableName: base_configuration_options
+            columns:
+              - column:
+                  name: base_configuration_id
+                  value: "99999999-9999-9999-9999-999999999999"
+              - column:
+                  name: option_id
+                  value: "88888888-8888-8888-8888-888888888888"
+
+        - insert:
+            tableName: base_configuration_options
+            columns:
+              - column:
+                  name: base_configuration_id
+                  value: "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"
+              - column:
+                  name: option_id
+                  value: "55555555-5555-5555-5555-555555555555"
+
+        - insert:
+            tableName: base_configuration_options
+            columns:
+              - column:
+                  name: base_configuration_id
+                  value: "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"
+              - column:
+                  name: option_id
+                  value: "66666666-6666-6666-6666-666666666666"
+
+        - insert:
+            tableName: base_configuration_options
+            columns:
+              - column:
+                  name: base_configuration_id
+                  value: "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"
+              - column:
+                  name: option_id
+                  value: "77777777-7777-7777-7777-777777777777"
+
+        - insert:
+            tableName: base_configuration_options
+            columns:
+              - column:
+                  name: base_configuration_id
+                  value: "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"
+              - column:
+                  name: option_id
+                  value: "88888888-8888-8888-8888-888888888888"

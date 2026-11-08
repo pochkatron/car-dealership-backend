@@ -1,0 +1,113 @@
+databaseChangeLog:
+  - changeSet:
+      id: storage-008-insert-configuration-storage-parts
+      author: codex
+      changes:
+        - insert:
+            tableName: storage_parts
+            columns:
+              - column:
+                  name: id
+                  value: "15555555-5555-5555-5555-555555555555"
+              - column:
+                  name: stable_part_id
+                  value: "55555555-5555-5555-5555-555555555555"
+              - column:
+                  name: name
+                  value: "19 M-Sport"
+              - column:
+                  name: price
+                  valueNumeric: 95000
+              - column:
+                  name: quantity
+                  valueNumeric: 6
+              - column:
+                  name: created_at
+                  value: "2026-04-15 00:00:00+00"
+              - column:
+                  name: updated_at
+                  value: "2026-04-15 00:00:00+00"
+              - column:
+                  name: removed
+                  valueBoolean: false
+        - insert:
+            tableName: storage_parts
+            columns:
+              - column:
+                  name: id
+                  value: "16666666-6666-6666-6666-666666666666"
+              - column:
+                  name: stable_part_id
+                  value: "66666666-6666-6666-6666-666666666666"
+              - column:
+                  name: name
+                  value: "Automatic 8AT"
+              - column:
+                  name: price
+                  valueNumeric: 0
+              - column:
+                  name: quantity
+                  valueNumeric: 6
+              - column:
+                  name: created_at
+                  value: "2026-04-15 00:00:00+00"
+              - column:
+                  name: updated_at
+                  value: "2026-04-15 00:00:00+00"
+              - column:
+                  name: removed
+                  valueBoolean: false
+        - insert:
+            tableName: storage_parts
+            columns:
+              - column:
+                  name: id
+                  value: "17777777-7777-7777-7777-777777777777"
+              - column:
+                  name: stable_part_id
+                  value: "77777777-7777-7777-7777-777777777777"
+              - column:
+                  name: name
+                  value: "M-Sport Heated"
+              - column:
+                  name: price
+                  valueNumeric: 25000
+              - column:
+                  name: quantity
+                  valueNumeric: 6
+              - column:
+                  name: created_at
+                  value: "2026-04-15 00:00:00+00"
+              - column:
+                  name: updated_at
+                  value: "2026-04-15 00:00:00+00"
+              - column:
+                  name: removed
+                  valueBoolean: false
+        - insert:
+            tableName: storage_parts
+            columns:
+              - column:
+                  name: id
+                  value: "18888888-8888-8888-8888-888888888888"
+              - column:
+                  name: stable_part_id
+                  value: "88888888-8888-8888-8888-888888888888"
+              - column:
+                  name: name
+                  value: "Dakota Leather"
+              - column:
+                  name: price
+                  valueNumeric: 110000
+              - column:
+                  name: quantity
+                  valueNumeric: 6
+              - column:
+                  name: created_at
+                  value: "2026-04-15 00:00:00+00"
+              - column:
+                  name: updated_at
+                  value: "2026-04-15 00:00:00+00"
+              - column:
+                  name: removed
+                  valueBoolean: false

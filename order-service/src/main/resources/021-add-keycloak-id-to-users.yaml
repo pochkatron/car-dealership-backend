@@ -1,0 +1,52 @@
+databaseChangeLog:
+  - changeSet:
+      id: 021-add-keycloak-id-to-users
+      author: polina
+      changes:
+        - addColumn:
+            tableName: users
+            columns:
+              - column:
+                  name: keycloak_id
+                  type: uuid
+
+        - addUniqueConstraint:
+            tableName: users
+            columnNames: keycloak_id
+            constraintName: uq_users_keycloak_id
+
+  - changeSet:
+      id: 021-fill-keycloak-id-for-users
+      author: polina
+      changes:
+        - update:
+            tableName: users
+            columns:
+              - column:
+                  name: keycloak_id
+                  value: "b9f3b0cb-2f46-4288-bac6-1bfd03e1c10a"
+            where: "role = 'CLIENT'"
+
+        - update:
+            tableName: users
+            columns:
+              - column:
+                  name: keycloak_id
+                  value: "1705f2c3-c9f1-410a-913b-f0418040c7ba"
+            where: "role = 'MANAGER'"
+
+        - update:
+            tableName: users
+            columns:
+              - column:
+                  name: keycloak_id
+                  value: "8e665a9d-cdfe-45f4-9879-43fc7bb5149c"
+            where: "role = 'WAREHOUSE_ADMIN'"
+
+        - update:
+            tableName: users
+            columns:
+              - column:
+                  name: keycloak_id
+                  value: "486de64e-86c5-4a14-b562-f817354852ff"
+            where: "role = 'SYSTEM_ADMIN'"

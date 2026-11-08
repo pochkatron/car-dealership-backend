@@ -1,0 +1,54 @@
+databaseChangeLog:
+  - changeSet:
+      id: 004-insert-car-models
+      author: polina
+      changes:
+        - insert:
+            tableName: car_models
+            columns:
+              - column:
+                  name: id
+                  value: "33333333-3333-3333-3333-333333333333"
+              - column:
+                  name: brand
+                  value: BMW
+              - column:
+                  name: model_name
+                  value: X5
+              - column:
+                  name: base_price
+                  valueNumeric: 58000
+              - column:
+                  name: created_at
+                  value: "2026-04-15 00:00:00+00"
+              - column:
+                  name: updated_at
+                  value: "2026-04-15 00:00:00+00"
+              - column:
+                  name: removed
+                  valueBoolean: false
+
+        - insert:
+            tableName: car_models
+            columns:
+              - column:
+                  name: id
+                  value: "44444444-4444-4444-4444-444444444444"
+              - column:
+                  name: brand
+                  value: Audi
+              - column:
+                  name: model_name
+                  value: A6
+              - column:
+                  name: base_price
+                  valueNumeric: 47000
+              - column:
+                  name: created_at
+                  value: "2026-04-15 00:00:00+00"
+              - column:
+                  name: updated_at
+                  value: "2026-04-15 00:00:00+00"
+              - column:
+                  name: removed
+                  valueBoolean: false

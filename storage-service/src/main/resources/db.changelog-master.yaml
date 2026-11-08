@@ -1,0 +1,17 @@
+databaseChangeLog:
+  - include:
+      file: 001-create-storage-cars-table.yaml
+  - include:
+      file: 002-insert-storage-cars.yaml
+  - include:
+      file: 003-create-storage-parts-table.yaml
+  - include:
+      file: 004-insert-storage-parts.yaml
+  - include:
+      file: 005-create-assembly-orders-table.yaml
+  - include:
+      file: 006-create-assembly-order-required-parts-table.yaml
+  - include:
+      file: 007-create-processed-events-table.yaml
+  - include:
+      file: 008-insert-configuration-storage-parts.yaml

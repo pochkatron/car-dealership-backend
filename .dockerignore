@@ -1,0 +1,13 @@
+.git
+.gradle
+.idea
+.idea_old
+build
+**/build
+!order-service/build/
+!order-service/build/libs/
+!order-service/build/libs/order-service.jar
+!storage-service/build/
+!storage-service/build/libs/
+!storage-service/build/libs/storage-service.jar
+testlog.txt

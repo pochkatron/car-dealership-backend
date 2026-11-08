@@ -1,0 +1,71 @@
+databaseChangeLog:
+  - changeSet:
+      id: storage-005-create-assembly-orders-table
+      author: codex
+      changes:
+        - createTable:
+            tableName: assembly_orders
+            columns:
+              - column:
+                  name: id
+                  type: UUID
+                  constraints:
+                    primaryKey: true
+                    primaryKeyName: pk_assembly_orders
+                    nullable: false
+              - column:
+                  name: source_order_id
+                  type: UUID
+                  constraints:
+                    nullable: false
+              - column:
+                  name: source_order_type
+                  type: VARCHAR(64)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: car_id
+                  type: UUID
+              - column:
+                  name: car_model_id
+                  type: UUID
+              - column:
+                  name: responsible_warehouse_user_id
+                  type: UUID
+              - column:
+                  name: trace_id
+                  type: VARCHAR(128)
+              - column:
+                  name: status
+                  type: VARCHAR(32)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: TIMESTAMP WITH TIME ZONE
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: TIMESTAMP WITH TIME ZONE
+                  constraints:
+                    nullable: false
+              - column:
+                  name: removed
+                  type: BOOLEAN
+                  constraints:
+                    nullable: false
+        - createIndex:
+            tableName: assembly_orders
+            indexName: idx_assembly_orders_source_order
+            columns:
+              - column:
+                  name: source_order_id
+              - column:
+                  name: source_order_type
+        - createIndex:
+            tableName: assembly_orders
+            indexName: idx_assembly_orders_trace_id
+            columns:
+              - column:
+                  name: trace_id

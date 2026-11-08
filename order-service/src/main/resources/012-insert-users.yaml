@@ -1,0 +1,104 @@
+databaseChangeLog:
+  - changeSet:
+      id: 012-insert-users
+      author: polina
+      changes:
+        - insert:
+            tableName: users
+            columns:
+              - column:
+                  name: id
+                  value: "bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb"
+              - column:
+                  name: first_name
+                  value: Polina
+              - column:
+                  name: last_name
+                  value: Bakirova
+              - column:
+                  name: role
+                  value: CLIENT
+              - column:
+                  name: created_at
+                  value: "2026-04-15 00:00:00+00"
+              - column:
+                  name: updated_at
+                  value: "2026-04-15 00:00:00+00"
+              - column:
+                  name: removed
+                  valueBoolean: false
+
+        - insert:
+            tableName: users
+            columns:
+              - column:
+                  name: id
+                  value: "cccccccc-cccc-cccc-cccc-cccccccccccc"
+              - column:
+                  name: first_name
+                  value: Alexey
+              - column:
+                  name: last_name
+                  value: Burov
+              - column:
+                  name: role
+                  value: MANAGER
+              - column:
+                  name: created_at
+                  value: "2026-04-15 00:00:00+00"
+              - column:
+                  name: updated_at
+                  value: "2026-04-15 00:00:00+00"
+              - column:
+                  name: removed
+                  valueBoolean: false
+
+        - insert:
+            tableName: users
+            columns:
+              - column:
+                  name: id
+                  value: "dddddddd-dddd-dddd-dddd-dddddddddddd"
+              - column:
+                  name: first_name
+                  value: Karina
+              - column:
+                  name: last_name
+                  value: Nurutdinova
+              - column:
+                  name: role
+                  value: WAREHOUSE_ADMIN
+              - column:
+                  name: created_at
+                  value: "2026-04-15 00:00:00+00"
+              - column:
+                  name: updated_at
+                  value: "2026-04-15 00:00:00+00"
+              - column:
+                  name: removed
+                  valueBoolean: false
+
+        - insert:
+            tableName: users
+            columns:
+              - column:
+                  name: id
+                  value: "eeeeeeee-eeee-eeee-eeee-eeeeeeeeeeee"
+              - column:
+                  name: first_name
+                  value: Mariya
+              - column:
+                  name: last_name
+                  value: Kostyleva
+              - column:
+                  name: role
+                  value: SYSTEM_ADMIN
+              - column:
+                  name: created_at
+                  value: "2026-04-15 00:00:00+00"
+              - column:
+                  name: updated_at
+                  value: "2026-04-15 00:00:00+00"
+              - column:
+                  name: removed
+                  valueBoolean: false

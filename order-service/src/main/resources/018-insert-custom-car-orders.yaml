@@ -1,0 +1,32 @@
+databaseChangeLog:
+  - changeSet:
+      id: 018-insert-custom-car-orders
+      author: polina
+      changes:
+        - insert:
+            tableName: custom_car_orders
+            columns:
+              - column:
+                  name: id
+                  value: "13131313-1313-1313-1313-131313131313"
+              - column:
+                  name: client_id
+                  value: "bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb"
+              - column:
+                  name: manager_id
+                  value: "cccccccc-cccc-cccc-cccc-cccccccccccc"
+              - column:
+                  name: configuration_id
+                  value: "99999999-9999-9999-9999-999999999999"
+              - column:
+                  name: status
+                  value: CREATED
+              - column:
+                  name: created_at
+                  value: "2026-04-15 00:00:00+00"
+              - column:
+                  name: updated_at
+                  value: "2026-04-15 00:00:00+00"
+              - column:
+                  name: removed
+                  valueBoolean: false

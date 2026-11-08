@@ -1,0 +1,36 @@
+databaseChangeLog:
+  - changeSet:
+      id: 022-update-keycloak-id-users
+      author: polina
+      changes:
+        - update:
+            tableName: users
+            columns:
+              - column:
+                  name: keycloak_id
+                  value: "4d6188be-1c1a-43e7-a159-1fc7af50e47b"
+            where: "role = 'CLIENT'"
+
+        - update:
+            tableName: users
+            columns:
+              - column:
+                  name: keycloak_id
+                  value: "4f010a21-138c-49c9-97b2-41f30f207209"
+            where: "role = 'MANAGER'"
+
+        - update:
+            tableName: users
+            columns:
+              - column:
+                  name: keycloak_id
+                  value: "bc5277b6-f9ca-4c13-a6a4-f1af028b9786"
+            where: "role = 'WAREHOUSE_ADMIN'"
+
+        - update:
+            tableName: users
+            columns:
+              - column:
+                  name: keycloak_id
+                  value: "4798d93d-0397-48a0-91ca-ec0bec8e8fd8"
+            where: "role = 'SYSTEM_ADMIN'"
