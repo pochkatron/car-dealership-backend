@@ -47,7 +47,7 @@ tasks.register('messagingTest', Test) {
     classpath = sourceSets.test.runtimeClasspath
 
     useJUnitPlatform()
-    include 'org/example/storage/integration/messaging/**'
+    include 'com/cardealership/storage/integration/messaging/**'
 
     testLogging {
         events 'passed', 'skipped', 'failed'
@@ -62,7 +62,7 @@ tasks.register('grpcTest', Test) {
     classpath = sourceSets.test.runtimeClasspath
 
     useJUnitPlatform()
-    include 'org/example/storage/integration/grpc/**'
+    include 'com/cardealership/storage/integration/grpc/**'
 
     testLogging {
         events 'passed', 'skipped', 'failed'

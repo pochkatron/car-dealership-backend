@@ -42,7 +42,7 @@ dependencies {
 sourceSets {
     test {
         java {
-            exclude 'org/example/unit/**'
+            exclude 'com/cardealership/unit/**'
         }
     }
 }
@@ -55,7 +55,7 @@ tasks.register('messagingTest', Test) {
     classpath = sourceSets.test.runtimeClasspath
 
     useJUnitPlatform()
-    include 'org/example/integration/messaging/**'
+    include 'com/cardealership/integration/messaging/**'
 
     testLogging {
         events 'passed', 'skipped', 'failed'
@@ -70,7 +70,7 @@ tasks.register('grpcTest', Test) {
     classpath = sourceSets.test.runtimeClasspath
 
     useJUnitPlatform()
-    include 'org/example/integration/grpc/**'
+    include 'com/cardealership/integration/grpc/**'
 
     testLogging {
         events 'passed', 'skipped', 'failed'

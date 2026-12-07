@@ -6,7 +6,7 @@ plugins {
 }
 
 allprojects {
-    group = 'org.example'
+    group = 'com.cardealership'
     version = '1.0-SNAPSHOT'
 
     repositories {
