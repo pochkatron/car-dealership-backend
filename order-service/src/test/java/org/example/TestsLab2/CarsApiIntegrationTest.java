@@ -1,6 +1,12 @@
 package org.example.TestsLab2;
 
 import org.junit.jupiter.api.Test;
+
+import java.util.UUID;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.JwtRequestPostProcessor;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.jwt;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -22,7 +28,7 @@ class CarsApiIntegrationTest extends AbstractPostgresIntegrationTest {
 
     @Test
     void shouldReturnCars() throws Exception {
-        mockMvc.perform(get("/db/cars"))
+        mockMvc.perform(get("/db/cars").with(jwtWithRole("USER")))
                 .andExpect(status().isOk())
                 .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON))
                 .andExpect(jsonPath("$", hasSize(2)))
@@ -31,14 +37,14 @@ class CarsApiIntegrationTest extends AbstractPostgresIntegrationTest {
 
     @Test
     void shouldReturnAvailableCars() throws Exception {
-        mockMvc.perform(get("/db/cars/available"))
+        mockMvc.perform(get("/db/cars/available").with(jwtWithRole("USER")))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$", hasSize(2)));
     }
 
     @Test
     void shouldReturnCarModels() throws Exception {
-        mockMvc.perform(get("/db/models"))
+        mockMvc.perform(get("/db/models").with(jwtWithRole("USER")))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$", hasSize(2)))
                 .andExpect(jsonPath("$[0].brand", notNullValue()));
@@ -46,9 +52,17 @@ class CarsApiIntegrationTest extends AbstractPostgresIntegrationTest {
 
     @Test
     void shouldReturnParts() throws Exception {
-        mockMvc.perform(get("/db/parts"))
+        mockMvc.perform(get("/db/parts").with(jwtWithRole("MANAGER")))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$", hasSize(2)))
                 .andExpect(jsonPath("$[0].name", is("Brake Pads")));
+    }
+
+    private JwtRequestPostProcessor jwtWithRole(String role) {
+        return jwt()
+                .jwt(token -> token
+                        .subject(UUID.randomUUID().toString())
+                        .claim("preferred_username", role.toLowerCase()))
+                .authorities(new SimpleGrantedAuthority("ROLE_" + role));
     }
 }

@@ -1,6 +1,12 @@
 package org.example.TestsLab2;
 
 import org.junit.jupiter.api.Test;
+
+import java.util.UUID;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.JwtRequestPostProcessor;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.jwt;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -21,7 +27,7 @@ class ConfigurationApiIntegrationTest extends AbstractPostgresIntegrationTest {
 
     @Test
     void shouldReturnOptions() throws Exception {
-        mockMvc.perform(get("/db/options"))
+        mockMvc.perform(get("/db/options").with(jwtWithRole("USER")))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$", hasSize(4)))
                 .andExpect(jsonPath("$[0].componentType", notNullValue()));
@@ -29,14 +35,14 @@ class ConfigurationApiIntegrationTest extends AbstractPostgresIntegrationTest {
 
     @Test
     void shouldReturnConfigurations() throws Exception {
-        mockMvc.perform(get("/db/configurations"))
+        mockMvc.perform(get("/db/configurations").with(jwtWithRole("USER")))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$", hasSize(2)));
     }
 
     @Test
     void shouldFilterConfigurationsByBrand() throws Exception {
-        mockMvc.perform(get("/db/configurations").param("brand", "BMW"))
+        mockMvc.perform(get("/db/configurations").with(jwtWithRole("USER")).param("brand", "BMW"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$", hasSize(1)))
                 .andExpect(jsonPath("$[0].brand", is("BMW")));
@@ -44,8 +50,16 @@ class ConfigurationApiIntegrationTest extends AbstractPostgresIntegrationTest {
 
     @Test
     void shouldFilterConfigurationsByComponentName() throws Exception {
-        mockMvc.perform(get("/db/configurations").param("componentName", "Automatic 8AT"))
+        mockMvc.perform(get("/db/configurations").with(jwtWithRole("USER")).param("componentName", "Automatic 8AT"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$", hasSize(2)));
+    }
+
+    private JwtRequestPostProcessor jwtWithRole(String role) {
+        return jwt()
+                .jwt(token -> token
+                        .subject(UUID.randomUUID().toString())
+                        .claim("preferred_username", role.toLowerCase()))
+                .authorities(new SimpleGrantedAuthority("ROLE_" + role));
     }
 }

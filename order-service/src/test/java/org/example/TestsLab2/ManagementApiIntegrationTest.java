@@ -1,6 +1,12 @@
 package org.example.TestsLab2;
 
 import org.junit.jupiter.api.Test;
+
+import java.util.UUID;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.JwtRequestPostProcessor;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.jwt;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -20,14 +26,14 @@ class ManagementApiIntegrationTest extends AbstractPostgresIntegrationTest {
 
     @Test
     void shouldReturnUsers() throws Exception {
-        mockMvc.perform(get("/db/users"))
+        mockMvc.perform(get("/db/users").with(jwtWithRole("ADMIN")))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$", hasSize(4)));
     }
 
     @Test
     void shouldFilterUsersByRole() throws Exception {
-        mockMvc.perform(get("/db/users").param("role", "MANAGER"))
+        mockMvc.perform(get("/db/users").with(jwtWithRole("ADMIN")).param("role", "MANAGER"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$", hasSize(1)))
                 .andExpect(jsonPath("$[0].role", is("MANAGER")));
@@ -35,7 +41,7 @@ class ManagementApiIntegrationTest extends AbstractPostgresIntegrationTest {
 
     @Test
     void shouldReturnAvailableCarOrders() throws Exception {
-        mockMvc.perform(get("/db/available-orders"))
+        mockMvc.perform(get("/db/available-orders").with(jwtWithRole("MANAGER")))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$", hasSize(1)))
                 .andExpect(jsonPath("$[0].status", is("CREATED")));
@@ -43,7 +49,7 @@ class ManagementApiIntegrationTest extends AbstractPostgresIntegrationTest {
 
     @Test
     void shouldReturnCustomCarOrders() throws Exception {
-        mockMvc.perform(get("/db/custom-orders"))
+        mockMvc.perform(get("/db/custom-orders").with(jwtWithRole("MANAGER")))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$", hasSize(1)))
                 .andExpect(jsonPath("$[0].status", is("CREATED")));
@@ -51,7 +57,7 @@ class ManagementApiIntegrationTest extends AbstractPostgresIntegrationTest {
 
     @Test
     void shouldReturnTestDriveRequests() throws Exception {
-        mockMvc.perform(get("/db/test-drive-requests"))
+        mockMvc.perform(get("/db/test-drive-requests").with(jwtWithRole("MANAGER")))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$", hasSize(1)))
                 .andExpect(jsonPath("$[0].approved", is(false)));
@@ -61,5 +67,13 @@ class ManagementApiIntegrationTest extends AbstractPostgresIntegrationTest {
     void shouldOpenSwaggerDocs() throws Exception {
         mockMvc.perform(get("/v3/api-docs"))
                 .andExpect(status().isOk());
+    }
+
+    private JwtRequestPostProcessor jwtWithRole(String role) {
+        return jwt()
+                .jwt(token -> token
+                        .subject(UUID.randomUUID().toString())
+                        .claim("preferred_username", role.toLowerCase()))
+                .authorities(new SimpleGrantedAuthority("ROLE_" + role));
     }
 }
