@@ -42,35 +42,35 @@ dependencies {
 sourceSets {
     test {
         java {
-            exclude 'org/example/TestsLab1/**'
+            exclude 'org/example/unit/**'
         }
     }
 }
 
-tasks.register('lab4Test', Test) {
-    description = 'Runs lab 4 Testcontainers tests.'
+tasks.register('messagingTest', Test) {
+    description = 'Runs messaging Testcontainers tests.'
     group = 'verification'
 
     testClassesDirs = sourceSets.test.output.classesDirs
     classpath = sourceSets.test.runtimeClasspath
 
     useJUnitPlatform()
-    include 'org/example/TestsLab4/**'
+    include 'org/example/integration/messaging/**'
 
     testLogging {
         events 'passed', 'skipped', 'failed'
     }
 }
 
-tasks.register('lab5Test', Test) {
-    description = 'Runs lab 5 gRPC integration tests.'
+tasks.register('grpcTest', Test) {
+    description = 'Runs gRPC integration tests.'
     group = 'verification'
 
     testClassesDirs = sourceSets.test.output.classesDirs
     classpath = sourceSets.test.runtimeClasspath
 
     useJUnitPlatform()
-    include 'org/example/TestsLab5/**'
+    include 'org/example/integration/grpc/**'
 
     testLogging {
         events 'passed', 'skipped', 'failed'
