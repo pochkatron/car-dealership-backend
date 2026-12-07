@@ -4,6 +4,7 @@ import com.cardealership.OrderServiceApplication;
 import com.cardealership.domain.order.AvailableCarOrderStatus;
 import com.cardealership.persistence.service.AvailableCarOrderDbService;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.AfterEach;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -64,5 +65,18 @@ class OrderOutboxIntegrationTest {
         assertEquals(AvailableCarOrderStatus.PAID.name(), status);
         assertEquals(1, outboxCount);
         assertTrue(payload.contains("\"orderType\":\"AVAILABLE_CAR_ORDER\""));
+    }
+
+    @AfterEach
+    void restoreTestData() {
+        jdbcTemplate.update(
+                "delete from outbox_events where aggregate_id = ?",
+                AVAILABLE_ORDER_ID
+        );
+
+        jdbcTemplate.update(
+                "update available_car_orders set status = 'CREATED' where id = ?",
+                AVAILABLE_ORDER_ID
+        );
     }
 }
